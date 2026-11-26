@@ -1,0 +1,12 @@
+{"at":0,"kind":"pool","record":{"service":"catalog","start":0,"end":30,"credits":2,"limit":1}}
+{"at":0,"kind":"target","record":{"endpoint":"a","service":"catalog","family":"same","compatible":["find"]}}
+{"at":0,"kind":"target","record":{"endpoint":"alias","service":"catalog","family":"same","compatible":["find"]}}
+{"at":0,"kind":"target","record":{"endpoint":"b","service":"catalog","family":"alt","compatible":["find"]}}
+{"at":1,"kind":"request","record":{"op":"r","class":"read","action":"find","deadline":20}}
+{"at":2,"kind":"send","record":{"op":"r","attempt":"orig","endpoint":"a","hop":"inner"}}
+{"at":3,"kind":"result","record":{"attempt":"orig","outcome":"retryable","until":8}}
+{"at":4,"kind":"send","record":{"op":"r","attempt":"wrong","endpoint":"alias","hop":"outer","retry_of":"orig"}}
+{"at":5,"kind":"send","record":{"op":"r","attempt":"alt","endpoint":"b","hop":"outer","retry_of":"orig"}}
+{"at":6,"kind":"send","record":{"op":"r","attempt":"extra","endpoint":"b","hop":"inner","retry_of":"orig"}}
+{"at":7,"kind":"result","record":{"attempt":"alt","outcome":"ok"}}
+{"at":8,"kind":"inspect","record":{"op":"r"}}
